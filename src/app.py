@@ -4,6 +4,7 @@ from neo4j import GraphDatabase
 from sentence_transformers import SentenceTransformer
 import numpy as np
 import os
+from graph_rag_module import graph_rag_answer
 
 NEO4J_URI = os.getenv("NEO4J_URI", "neo4j://127.0.0.1:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
@@ -54,7 +55,12 @@ def query():
         sims.append({"id": item["id"], "text": item["text"], "score": s})
 
     sims_sorted = sorted(sims, key=lambda x: x["score"], reverse=True)[:k]
-    return jsonify({"results": sims_sorted})
+
+    result = graph_rag_answer(q_text, sims_sorted)
+
+    # Return the final answer and provenance
+    return jsonify(result)
+    
 
 if __name__ == "__main__":
     app.run(port=5000, debug=True)
