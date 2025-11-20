@@ -105,7 +105,7 @@ def assemble_prompt(question: str, top_chunks: List[Dict], graph_facts: List[str
         chunks_section += f"CHUNK_ID: {c['id']}\n{txt}\n---\n"
 
     # wrap up
-    prompt = instr + facts_section + "\n" + chunks_section + f"\nQUESTION: {question}\n\nAnswer (1-3 sentences). Then print SOURCES: <comma-separated chunk ids and entity ids>."
+    prompt = instr + facts_section + "\n" + chunks_section + f"\nQUESTION: {question}\n\nAnswer without mentioning the source CHUNKS or ENTITIES (1-3 sentences). Then print SOURCES: <comma-separated chunk ids and entity ids>."
     return prompt
 
 def graph_rag_answer(question: str, top_chunks: List[Dict]) -> Dict:
@@ -141,7 +141,7 @@ def graph_rag_answer(question: str, top_chunks: List[Dict]) -> Dict:
             messages=[{"role": "user", "content": prompt}]
         )
 
-        # ✅ get only the actual text output from the model
+        # #  get only the actual text output from the model
         # content = ""
         # if hasattr(response, "message") and hasattr(response.message, "content"):
         #     content = response.message.content
